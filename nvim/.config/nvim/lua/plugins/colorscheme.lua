@@ -3,6 +3,7 @@ return {
     "catppuccin/nvim",
     lazy = true,
     name = "catppuccin",
+    flavour = "mocha",
     opts = {
       integrations = {
         aerial = true,
