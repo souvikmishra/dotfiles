@@ -118,6 +118,9 @@ alias tma="tmux attach"
 alias nrd="npm run dev"
 alias nrb="npm run build"
 
+# Set default $EDITOR as nvim
+export EDITOR="nvim"
+export XDG_CONFIG_HOME="$HOME/.config"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
