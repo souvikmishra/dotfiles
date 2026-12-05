@@ -1,0 +1,5 @@
+# Claude Code plugins (user scope). bootstrap.sh runs: claude plugin install <id>
+# Marketplace "claude-plugins-official" is built in. For another marketplace, add a line:
+#   marketplace <owner/repo>
+superpowers@claude-plugins-official
+code-review@claude-plugins-official

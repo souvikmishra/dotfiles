@@ -1,2 +1,5 @@
 .git
 .DS_Store
+lazygit/.config/lazygit/state.yml
+lazygit/.config/lazygit/*.json
+__pycache__/

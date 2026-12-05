@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holy Component Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  /* No transitions, no animations, no will-change. seek(t) owns every style. */
+  :root { --canvas: #ECEAE6; --ink: #0A0A0A; --paper: #FFFFFF; --muted: #8C8A86; }
+  html, body { margin: 0; width: 1440px; height: 1440px; overflow: hidden; background: var(--canvas); }
+  body { font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: var(--ink); }
+  #world { position: absolute; left: 0; top: 0; width: 1440px; height: 1440px; transform-origin: 0 0; }
+  #shape { position: absolute; overflow: hidden;
+           box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.08); }
+  .layer { position: absolute; left: 50%; top: 50%; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
+  .label { font-size: 30px; font-weight: 500; letter-spacing: -0.01em; color: var(--paper); }
+  svg.icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  #cursor { position: absolute; left: 0; top: 0; width: 40px; height: 40px; transform-origin: 6px 4px; }
+</style>
+</head>
+<body>
+<div id="world">
+  <div id="shape">
+    <div class="layer label" id="L-label">Get started</div>
+    <div class="layer" id="L-loader" style="color:var(--paper)">
+      <svg class="icon" width="44" height="44" viewBox="0 0 24 24"><circle id="loader-arc" cx="12" cy="12" r="8.5" pathLength="1"/></svg>
+    </div>
+    <div class="layer" id="L-check" style="color:var(--paper)">
+      <svg class="icon" width="44" height="44" viewBox="0 0 24 24"><path id="check-path" d="M5.5 12.5l4.25 4.25L18.5 8" pathLength="1"/></svg>
+    </div>
+  </div>
+</div>
+<!-- Screen space: constant size, never scaled by the camera. -->
+<svg id="cursor" viewBox="0 0 40 40">
+  <path d="M6 4 L6 31 L13 24.5 L17.6 35 L22 33 L17.5 22.8 L27 22.8 Z" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+
+<script>
+/* =====================================================================
+   MOTION LIBRARY: keep this block, replace the TIMELINE below.
+   ===================================================================== */
+const BPM = 120, BEAT = 60 / BPM, BARS = 2;           // set from grid.json / the approved plan
+const T = BARS * 4 * BEAT;                            // loop length, seconds
+const W = 1440, H = 1440;
+const at = (bar, beat, frac = 0) => ((bar - 1) * 4 + (beat - 1) + frac) * BEAT;  // musical time -> s
+
+// Spring presets: [frequency Hz, damping ratio]. Overshoot = exp(-pi*z/sqrt(1-z^2)): z .86 ~ 0.4%.
+const UI = [2.6, 0.86], SNAP = [3.6, 0.88], SOFT = [1.9, 0.9], CAM = [1.3, 1], CUR = [2.4, 1], FADE = [6, 1], PRESS = [7, 1];
+
+// Closed-form step response of a damped spring: 0 for dt<=0, rises to 1.
+function step(dt, f, z) {
+  if (dt <= 0) return 0;
+  const w = 2 * Math.PI * f;
+  if (z >= 1) return 1 - Math.exp(-w * dt) * (1 + w * dt);
+  const wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + (z * w / wd) * Math.sin(wd * dt));
+}
+// Response to a unit initial velocity (used to carry drag-release velocity). x'(0) = 1.
+function impulse(dt, f, z) {
+  if (dt <= 0) return 0;
+  const w = 2 * Math.PI * f;
+  if (z >= 1) return dt * Math.exp(-w * dt);
+  const wd = w * Math.sqrt(1 - z * z);
+  return Math.exp(-z * w * dt) * Math.sin(wd * dt) / wd;
+}
+
+// A value that changes target many times: one spring per change, summed.
+// keys = [[time, value], ...] sorted; the LAST value must equal the FIRST (it is a loop).
+// The second step() term is the previous loop's tail, which makes track(0) === track(T) exactly.
+// spring = [f, z] or (delta) => [f, z].
+const _warned = new Set();
+function track(keys, t, spring = UI) {
+  if (keys[keys.length - 1][1] !== keys[0][1] && !_warned.has(keys)) {
+    _warned.add(keys); console.error('track does not loop (last != first):', JSON.stringify(keys));
+  }
+  let v = keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const d = keys[i][1] - keys[i - 1][1];
+    if (!d) continue;
+    const [f, z] = typeof spring === 'function' ? spring(d) : spring;
+    const t0 = keys[i][0];
+    v += d * (step(t - t0, f, z) + step(t + T - t0, f, z));
+  }
+  return v;
+}
+
+// Liquid indicator: give left and right edges their own keys. The edge moving in the direction of
+// travel rides the stiff spring and leads; the other trails on the soft one, so it stretches.
+function edgeTrack(keys, t, side /* -1 left edge, +1 right edge */, lead = SNAP, trail = SOFT) {
+  return track(keys, t, d => ((d > 0) === (side > 0) ? lead : trail));
+}
+
+// Direct manipulation. While held (t <= up) the value is map(t), computed from the cursor.
+// On release it springs from wherever it was to `rest` (default: stays), keeping its velocity.
+function drag(t, { up, map, rest, spring = [2.6, 0.88] }) {
+  if (t <= up) return map(t);
+  const h = 1 / 240, v0 = map(up), vel = (v0 - map(up - h)) / h;
+  const r = rest === undefined ? v0 : rest, [f, z] = spring, dt = t - up;
+  return r + (v0 - r) * (1 - step(dt, f, z)) + vel * impulse(dt, f, z);
+}
+// Rubber band past a limit: overflow px -> displayed px, asymptotic to `dim`.
+const rubber = (over, dim, c = 0.55) => over <= 0 ? 0 : (1 - 1 / (over * c / dim + 1)) * dim;
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// Color as three tracks. keys = [[time, '#rrggbb'], ...].
+function colorTrack(keys, t, spring = UI) {
+  const c = [0, 1, 2].map(ch => clamp(Math.round(track(keys.map(([k, h]) => [k, hex(h)[ch]]), t, spring)), 0, 255));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+// Content swap: a 0..1 visibility track drives fade + blur + slight scale. Each layer gets its own
+// keys; the incoming layer enters 0.06-0.1 s after the outgoing one exits, so text never overlaps.
+function layer(el, keys, t, { blur = 8, scale = 0.04, dy = 0 } = {}) {
+  const v = clamp(track(keys, t, FADE), 0, 1);
+  el.style.visibility = v < 0.002 ? 'hidden' : 'visible';
+  el.style.opacity = v.toFixed(4);
+  el.style.filter = v > 0.998 ? 'none' : `blur(${((1 - v) * blur).toFixed(2)}px)`;
+  el.style.transform = `translate(-50%, -50%) translateY(${((1 - v) * dy).toFixed(2)}px) scale(${(1 - scale + scale * v).toFixed(4)})`;
+  return v;
+}
+
+// Play <-> pause as two 4-point polygons on a 24 grid, interpolated point by point. p: 0 play, 1 pause.
+const PLAY  = [[[7, 4.5], [13.25, 8.25], [13.25, 15.75], [7, 19.5]], [[13.25, 8.25], [19.5, 12], [19.5, 12], [13.25, 15.75]]];
+const PAUSE = [[[6.5, 5], [10, 5], [10, 19], [6.5, 19]],             [[14, 5], [17.5, 5], [17.5, 19], [14, 19]]];
+const playPause = p => PLAY.map((poly, i) => poly.map(([x, y], j) => `${lerp(x, PAUSE[i][j][0], p).toFixed(2)},${lerp(y, PAUSE[i][j][1], p).toFixed(2)}`).join(' '));
+
+// Camera: scale so the state's TARGET box fills `fill` of the frame (never the animated box).
+const camScale = (w, h, fill = 0.5, min = 1, max = 3.2) => clamp(fill * W / Math.max(w, h * W / H), min, max);
+
+/* =====================================================================
+   TIMELINE (demo: 2 bars). Button -> click -> loader -> check -> button.
+   Replace with the approved beat-grid plan.
+   ===================================================================== */
+const CX = 720, CY = 720;                              // shape center in world px
+
+const BTN = [300, 96], DOT = [96, 96];
+const K = {
+  w:       [[0, BTN[0]], [at(1, 2), DOT[0]], [at(2, 3), BTN[0]]],
+  h:       [[0, BTN[1]], [at(2, 3), BTN[1]]],
+  press:   [[0, 1], [at(1, 2), 0.97], [at(1, 2) + 0.12, 1]],
+  label:   [[0, 1], [at(1, 2), 0], [at(2, 3) + 0.08, 1]],
+  loader:  [[0, 0], [at(1, 2) + 0.08, 1], [at(2, 1), 0]],
+  check:   [[0, 0], [at(2, 1) + 0.06, 1], [at(2, 3), 0]],
+  checkDraw: [[0, 0], [at(2, 1) + 0.06, 1], [at(2, 4) + 0.2, 0]],
+  cam:     [[0, camScale(...BTN)], [at(1, 2), camScale(...DOT)], [at(2, 3), camScale(...BTN)]],
+  // Cursor (world px). Keys land >= 0.35 s before each click so the cursor is settled on the beat.
+  curX:    [[0, 836], [at(1, 1) + 0.1, 790], [at(1, 3), 812], [at(2, 1), 842], [at(2, 4), 836]],
+  curY:    [[0, 792], [at(1, 1) + 0.1, 742], [at(1, 3), 770], [at(2, 1), 786], [at(2, 4), 792]],
+  curPress:[[0, 1], [at(1, 2), 0.86], [at(1, 2) + 0.1, 1]],
+};
+
+const $ = id => document.getElementById(id);
+const el = { world: $('world'), shape: $('shape'), cursor: $('cursor'),
+             label: $('L-label'), loader: $('L-loader'), check: $('L-check'),
+             arc: $('loader-arc'), checkPath: $('check-path') };
+
+function seek(t) {                                    // t in seconds; do NOT wrap here
+  // Shape
+  const w = track(K.w, t), h = track(K.h, t), r = Math.min(w, h) / 2;
+  const s = track(K.press, t, PRESS);
+  Object.assign(el.shape.style, {
+    left: `${CX - w / 2}px`, top: `${CY - h / 2}px`, width: `${w}px`, height: `${h}px`,
+    borderRadius: `${r}px`, background: '#0A0A0A', transform: `scale(${s})`,
+  });
+
+  // Content layers
+  layer(el.label, K.label, t);
+  layer(el.loader, K.loader, t);
+  layer(el.check, K.check, t);
+  el.arc.setAttribute('stroke-dasharray', '0.3 1');
+  el.arc.style.transformOrigin = '12px 12px';
+  el.arc.style.transform = `rotate(${(t * 420).toFixed(2)}deg)`;
+  const draw = clamp(track(K.checkDraw, t, UI), 0, 1);
+  el.checkPath.setAttribute('stroke-dasharray', '1 1');
+  el.checkPath.setAttribute('stroke-dashoffset', (1 - draw).toFixed(4));
+
+  // Camera
+  const cs = track(K.cam, t, CAM), camX = CX, camY = CY;
+  el.world.style.transform = `translate(${W / 2 - camX * cs}px, ${H / 2 - camY * cs}px) scale(${cs})`;
+
+  // Cursor: world -> screen through the camera, constant on-screen size
+  const cx = W / 2 + (track(K.curX, t, CUR) - camX) * cs;
+  const cy = H / 2 + (track(K.curY, t, CUR) - camY) * cs;
+  el.cursor.style.transform = `translate(${cx - 6}px, ${cy - 4}px) scale(${track(K.curPress, t, PRESS)})`;
+}
+
+window.BPM = BPM; window.DURATION = T; window.BARS = BARS; window.seek = seek;
+window.stageReady = document.fonts.ready.then(() => document.fonts.load('500 30px Geist')).then(() => { seek(0); return true; });
+seek(0);
+</script>
+</body>
+</html>

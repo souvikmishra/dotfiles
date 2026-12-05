@@ -1,0 +1,8 @@
+# Global agent skills installed with the skills CLI (https://skills.sh).
+# One source per line: <github owner/repo> [skill names...]. "*" = every skill in the repo.
+# bootstrap.sh runs: npx skills add <source> -g -a claude-code -y [-s <names>]
+# Your own skills are NOT listed here: they live in the `claude` stow package.
+ibelick/skills *
+wheresryan22/anatomy
+ronykax/skills draw-icons
+vercel-labs/open-agents web-animation-design

@@ -1,0 +1,117 @@
+tap "asmvik/formulae"
+tap "filosottile/musl-cross"
+tap "jesseduffield/lazygit"
+tap "koekeishiya/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "mongodb/brew"
+tap "ngrok/ngrok"
+tap "pear-devs/pear"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
+# Microsoft Azure CLI 2.0
+brew "azure-cli"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Core application library for C
+brew "glib"
+# Wrap Gemini CLI, Codex, Claude Code, Qwen Code as an API service
+brew "cliproxyapi", restart_service: :changed
+# Cross-platform make
+brew "cmake"
+# Postgres C API library
+brew "libpq", link: true
+# General-purpose scripting language
+brew "php"
+# Dependency Manager for PHP
+brew "composer"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# Fast and simple Node.js version manager
+brew "fnm"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Extensions to follow Vincent Driessen's branching model
+brew "git-flow"
+# Audit git repos for secrets
+brew "gitleaks"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Improved top (interactive process viewer)
+brew "htop"
+# C/C++ and Java libraries for Unicode and globalization
+brew "icu4c@76"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
+# Light HTTP/1.1 server library
+brew "libmicrohttpd"
+# Library for USB device access
+brew "libusb"
+# Clone of ls with colorful output, file type icons, and more
+brew "lsd"
+# Deep clean and optimize your Mac
+brew "mole"
+# Fast, highly customisable system info script
+brew "neofetch"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Development kit for the Java programming language
+brew "openjdk@21"
+# Framework for layout and rendering of i18n text
+brew "pango"
+# Information gathering framework for phone numbers
+brew "phoneinfoga"
+# Animated pipes terminal screensaver
+brew "pipes-sh"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Fast, disk space efficient package manager
+brew "pnpm"
+# Object-relational database system
+brew "postgresql@16"
+# Python version management
+brew "pyenv"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.12"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Next-generation smart contract platform powered by the Move programming language
+brew "sui"
+# User interface to the TELNET protocol
+brew "telnet"
+# OCR (Optical Character Recognition) engine
+brew "tesseract"
+# Terminal multiplexer
+brew "tmux"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# JavaScript package manager
+brew "yarn"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
+# Cascadia Code patched with Nerd Fonts developer icons
+cask "font-caskaydia-cove-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Reverse proxy, secure introspectable tunnels to localhost
+cask "ngrok"
+# Control your tools with a few keystrokes
+cask "raycast"
+# Connect to Windows
+cask "windows-app"
