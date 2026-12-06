@@ -1,0 +1,56 @@
+# Skills cheat sheet
+
+You don't need to remember skill names. Say what you want. Three things pick the skill for you:
+
+1. **Each skill's description.** Claude matches it against your words.
+2. **Routing rules** in `claude/.claude/CLAUDE.md` ("Pick skills by situation"). They map situations to skills.
+3. **The UI check hook** (`claude/.claude/hooks/ui-check-gate.py`). If UI files changed and no check ran, Claude has to run one or say why not before it finishes.
+
+You'll see `Using <skill> because …` when one runs, and `Worth running: <skill>` when one was skipped. Saying "yes" to that line is the habit.
+
+The full guide, with what each skill writes and never touches, is in [skills-playbook.html](skills-playbook.html) (open it locally).
+
+## Say this → this runs
+
+| You say | Runs | Writes |
+|---|---|---|
+| "document our design system" | create-design-md | `DESIGN.md` at the repo root |
+| "make it feel like linear.app" (or drop a screenshot) | extract-taste | `taste/<slug>/` canvas, then "use the taste in taste/<slug> to build …" |
+| "try three versions of this header" | create-canvas | a canvas page plus an item list in source |
+| "show me all my Button variants" | component-canvas | a component inventory page |
+| "this card looks generic, fix it" / "deslop" | baseline-ui | edits the code |
+| "what's wrong with this screen?" | improve-ui | up to 3 proven findings, then `design-plans/*.md`. Never edits code |
+| (automatic, after UI edits) | baseline-ui, plus fixing-accessibility / fixing-motion-performance / fixing-metadata if relevant | small targeted fixes |
+| "the animation stutters" | fixing-motion-performance | edits the code |
+| "how should this open and close?" | web-animation-design | advice and code |
+| "store screenshots in a phone frame" | device-frames | PNG, video or React mockup |
+| "a photo of it on a laptop" | photographing-software | 3000×2000 still (slow) |
+| "a launch video" | filming-software | 1080p MP4 (slowest, asks you to OK the shot list) |
+| "icons for the sidebar" · "a diagram of how sync works" | draw-icons · anatomy | SVGs · an isometric figure |
+| "what did I build this week?" | session-reels | a local reel feed. MP4 export needs `CHROME_PATH` set to Brave |
+| "write this week's update" | progress-update | an evidence-linked update |
+| new feature · bug · "review this diff" · a PR push | brainstorming · systematic-debugging · code-review · pr-shepherd | |
+
+## Chains
+
+- **Design system first:** create-design-md → improve-ui reads `DESIGN.md` → a fresh session runs "implement design-plans/<file>" → the UI checks run.
+- **Borrow a look:** extract-taste → "use the taste in taste/<slug> to build the settings page".
+- **Explore, then polish:** create-canvas → pick a winner → baseline-ui.
+- **Launch visuals:** device-frames → photographing-software → filming-software (each builds on the one before).
+
+## Look-alikes
+
+- **baseline-ui vs improve-ui:** fix it now vs tell me what's wrong (read-only, plans).
+- **create-canvas vs component-canvas:** try new versions vs see the existing ones.
+- **create-design-md vs extract-taste:** document *my* design system vs capture *someone else's* style.
+- **device-frames vs photographing-software vs filming-software:** flat mockup vs photo-real still vs video.
+- **ui-skills-root:** off by rule. It fetches remote skills, and the table above already routes.
+
+## Habits
+
+- **Say the outcome, not the tool.** "Make it feel calmer", not "run baseline-ui".
+- **Not sure what's off?** Ask "what's wrong with this?" before "make it better".
+- **New design project:** make `DESIGN.md` once. Everything after reads it.
+- **Friday:** "what did I build this week?", then "write this week's update".
+
+Added a skill? Add a row here, in the playbook, and in the CLAUDE.md table.

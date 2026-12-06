@@ -77,8 +77,9 @@ the whole folder a symlink and the app writes its files into this repo. `bootstr
 |---|---|
 | `nvim`, `tmux`, `lazygit`, `skhd`, `yabai` | `~/.config/<name>` |
 | `zsh` | `~/.zshrc` |
-| `claude` | my own agent skills, in `~/.claude/skills/<name>` |
+| `claude` | global Claude rules (`~/.claude/CLAUDE.md`), hooks (`~/.claude/hooks/`), my own skills (`~/.claude/skills/<name>`) |
 | `setup/` | **not a package, never stow it.** Install lists and scripts. |
+| `docs/` | **not a package.** [Skills cheat sheet](docs/skills.md) and the full playbook (`docs/skills-playbook.html`, open locally). |
 
 Machine-only or private settings (work env vars, secrets, account routing) go in `~/.zshenv`, which is
 not in this repo.
@@ -91,6 +92,8 @@ not in this repo.
 | `npx skills add owner/repo -g ...` | add a line to `setup/skills.txt`: `owner/repo [skill names or *]` |
 | `claude plugin install name@marketplace` | add the id to `setup/claude-plugins.txt` |
 | Wrote your own skill | put it in `claude/.claude/skills/<name>/`, then `stow -R claude` |
+| Any new skill | add a row to "Pick skills by situation" in `claude/.claude/CLAUDE.md`, `docs/skills.md` and the playbook |
+| A new Claude hook | put the script in `claude/.claude/hooks/`, add it to `HOOKS` in `setup/claude-hooks.py`, run that script |
 | A work-only skill you don't want public | add its name to `~/.config/dotfiles/local-skills.txt` (not in the repo) |
 
 Then run `bash setup/doctor.sh` and commit.

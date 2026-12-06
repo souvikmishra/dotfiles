@@ -1,0 +1,34 @@
+# Rules for every session (all projects)
+
+- **Shepherd every PR.** Whenever you open a PR or push to one, invoke the `pr-shepherd` skill in the same turn and keep its watcher running until the PR merges.
+  - Tell the user when it is READY: CI green, and every review bot has reviewed the head commit.
+  - Never stop after pushing without that report.
+  - Never merge it yourself.
+- **Sign every commit.** Never disable GPG signing (`commit.gpgsign=false`, `--no-gpg-sign`) or skip git hooks (`--no-verify`).
+  - Check commits show `G` in `git log --format=%G?` before pushing.
+  - If signing fails, stop and ask the user.
+
+## Pick skills by situation
+
+Match what is happening, not whether the user named a skill. The user rarely names skills.
+
+| When | Use |
+|---|---|
+| You changed UI files (tsx/jsx/css/html) this turn and are about to say it's done | `baseline-ui` on the changed files (Tailwind/React projects). Also `fixing-accessibility` if controls, forms or dialogs changed; `fixing-motion-performance` if animation changed; `fixing-metadata` if a page or route was added |
+| "make it look better / polish / clean up / deslop", and they want it changed now | `baseline-ui` |
+| "review / what's wrong with / critique / audit / hand off" a screen | `improve-ui` (read-only, writes `design-plans/`; never edits code) |
+| Design work in a repo with no `DESIGN.md` | Offer `create-design-md` once |
+| "in the style of", "I like how X looks", a reference URL, image or video | `extract-taste` |
+| "try a few versions", "explore options", compare designs side by side | `create-canvas` |
+| "show all my components / variants", a component inventory | `component-canvas` |
+| Designing motion, easing, transitions | `web-animation-design` |
+| Motion that stutters or janks | `fixing-motion-performance` |
+| Store or launch visuals: framed screenshot · photo-real still · video | `device-frames` · `photographing-software` · `filming-software` |
+| Icons · an explanatory figure or diagram | `draw-icons` · `anatomy` |
+| "what did I build", a recap or highlight reel | `session-reels` |
+| Weekly, sprint or status update | `progress-update` |
+| New feature or behavior change · a bug · reviewing a diff · a PR pushed | `superpowers:brainstorming` · `superpowers:systematic-debugging` · `code-review` · `pr-shepherd` |
+
+- **Say which skill and why**, in one line, when you use one: "Using improve-ui because you asked what's wrong with this screen." The user learns the names from this.
+- **Mention what you skipped.** If a row above matched but you didn't run its skill, end with one line: "Worth running: <skill> (<why>)."
+- **Don't use `ui-skills-root`** unless the user asks for it. The table above does its routing with the installed skills, without fetching remote instructions.

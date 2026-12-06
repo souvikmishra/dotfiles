@@ -32,7 +32,7 @@ extra=$( { comm -13 <(echo "$want_f") <(echo "$have_f"); comm -13 <(echo "$want_
 echo "Stow packages"
 cd "$DOT"
 for pkg in */; do
-  pkg="${pkg%/}"; [ "$pkg" = setup ] && continue
+  pkg="${pkg%/}"; case "$pkg" in setup|docs) continue ;; esac
   out=$(stow -n -v "$pkg" 2>&1 | grep -vE '^WARNING: in simulation mode' || true)
   if [ -z "$out" ]; then ok "$pkg"; else warn "$pkg is not fully linked:"; echo "$out" | sed 's/^/        /' | head -5; fi
 done
@@ -92,6 +92,9 @@ if command -v claude >/dev/null 2>&1; then
 else
   warn "claude is not installed"
 fi
+
+echo "Claude Code hooks (~/.claude/settings.json)"
+if out=$(python3 "$SETUP/claude-hooks.py" --check); then ok "all hooks registered"; else warn "not registered (run: python3 $SETUP/claude-hooks.py): $(echo $out)"; fi
 
 echo
 if [ $drift -eq 0 ]; then echo "No drift. Your dotfiles describe this Mac."; else echo "Drift found (see DRIFT lines above)."; fi

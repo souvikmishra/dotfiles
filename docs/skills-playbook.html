@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills playbook</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #0a0a0a; --muted: #6b6b6b; --faint: #a3a3a3; --line: #e8e8e8; --code: #f4f4f4;
+    --sans: ui-sans-serif, -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0a0a0a; --fg: #ededed; --muted: #a0a0a0; --faint: #5c5c5c; --line: #222222; --code: #161616; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 20px 120px; }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 8px; }
+  .meta { color: var(--faint); font: 12px/1.5 var(--mono); margin: 0 0 56px; }
+  h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+       margin: 64px 0 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  code { font: 13px var(--mono); background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .say { font-size: 16px; margin: 0 0 10px; }
+  .say::before { content: "You say  "; color: var(--faint); font: 12px var(--mono); letter-spacing: 0.02em; }
+  dl { display: grid; grid-template-columns: 112px 1fr; gap: 4px 16px; margin: 0; font-size: 14px; }
+  dt { color: var(--faint); font: 12px/1.9 var(--mono); }
+  dd { margin: 0; color: var(--muted); }
+  dd strong { color: var(--fg); font-weight: 500; }
+  .moment { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .moment:last-child { border-bottom: 0; }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin: 0 0 10px; }
+  li::marker { color: var(--faint); }
+  .chain { font: 13px/1.9 var(--mono); color: var(--muted); margin: 0 0 4px; }
+  .chain b { color: var(--fg); font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { width: 42%; padding-right: 16px; font-weight: 500; }
+  td:last-child { color: var(--muted); }
+  .check { list-style: none; padding: 0; }
+  .check li { padding-left: 26px; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border: 1px solid var(--faint); border-radius: 3px; }
+  footer { margin-top: 72px; color: var(--faint); font-size: 13px; }
+  @media (max-width: 520px) {
+    main { padding: 48px 16px 96px; }
+    dl { grid-template-columns: 1fr; gap: 0; }
+    dt { margin-top: 6px; }
+    td:first-child { width: 48%; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Skills playbook</h1>
+<p class="lede">You don't need to remember skill names. Say what you want done. The right skill runs, tells you its name, and you pick the names up as you go.</p>
+<p class="meta">Rules in ~/dotfiles/claude/.claude/CLAUDE.md · cheat sheet in docs/skills.md</p>
+
+<h2>How it works now</h2>
+<ol>
+  <li><strong>Descriptions.</strong> Every skill has one. Claude matches your words against them on its own.</li>
+  <li><strong>Your routing rules.</strong> A table in your global CLAUDE.md maps situations to skills. It covers the vague and overlapping ones, like "clean up this UI".</li>
+  <li><strong>The check before "done".</strong> A hook looks at each turn. If UI files changed and no check ran, Claude must run one or say in one line why none applies.</li>
+</ol>
+<p>What you'll see: <code>Using improve-ui because you asked what's wrong with this screen.</code> And when something was skipped: <code>Worth running: fixing-metadata (you added a page).</code> Saying "yes" to that line is the whole habit.</p>
+
+<h2>Moments in your work</h2>
+
+<div class="moment">
+  <h3>Starting design work in a project</h3>
+  <p class="say">"Document our design system."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>create-design-md</strong>. It's also offered once on its own if a repo has no DESIGN.md.</dd>
+    <dt>Writes</dt><dd><code>DESIGN.md</code> at the repo root, checked with <code>npx @google/design.md lint</code> (network).</dd>
+    <dt>Never touches</dt><dd>Anything except DESIGN.md. It won't invent tokens or a brand voice you don't have.</dd>
+    <dt>Why bother</dt><dd>Every later review and build reads it, so you explain your taste once.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>You saw a look you like</h3>
+  <p class="say">"Make it feel like linear.app." Or drop a screenshot or a video.</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>extract-taste</strong></dd>
+    <dt>Writes</dt><dd><code>taste/&lt;slug&gt;/</code>: a canvas of the palette, type scale, key pieces and the "signature moment", opened in your browser.</dd>
+    <dt>Never touches</dt><dd>Your product code. It never copies logos, names, photos or font files.</dd>
+    <dt>Next</dt><dd>"Use the taste in taste/&lt;slug&gt; to build the settings page."</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>You want to try options</h3>
+  <p class="say">"Try three versions of the door header."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>create-canvas</strong>. For "show me all my Button variants", <strong>component-canvas</strong> runs instead.</dd>
+    <dt>Writes</dt><dd>A pan-and-zoom canvas page in the repo. Click a version's label to copy its name, then say "make &lt;name&gt; calmer".</dd>
+    <dt>Never touches</dt><dd>Production components. It asks before adding dependencies.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Building</h3>
+  <p class="say">Just describe the feature. For motion: "how should this sheet open?"</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>brainstorming</strong> first for a new feature. <strong>web-animation-design</strong> for motion, <strong>draw-icons</strong> for icons, <strong>anatomy</strong> for an explanatory figure.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Before calling UI work done (automatic)</h3>
+  <p class="say">Nothing. Or "deslop this file" any time.</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>baseline-ui</strong> on changed files, plus <strong>fixing-accessibility</strong> if controls, forms or dialogs changed, <strong>fixing-motion-performance</strong> if animation changed, <strong>fixing-metadata</strong> if a page was added.</dd>
+    <dt>Writes</dt><dd>Small, targeted fixes, each with the line, why it matters and the fix.</dd>
+    <dt>Note</dt><dd>baseline-ui assumes Tailwind and React. On BYTE (plain CSS), only the general rules apply.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Something feels off, but you can't say what</h3>
+  <p class="say">"What's wrong with this screen?"</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>improve-ui</strong></dd>
+    <dt>Writes</dt><dd>Up to 3 findings, each proven three ways (a design rule, proof it shows on the page, one exact fix), plus an "improve first" pick. After you choose, it writes plans to <code>design-plans/</code>.</dd>
+    <dt>Never touches</dt><dd>Your code. It is strictly read-only. A fresh session implements a plan: "implement design-plans/&lt;file&gt;".</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Shipping a page</h3>
+  <p class="say">"Ship-ready check for the pricing page."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>fixing-metadata</strong> (title, description, canonical, Open Graph, JSON-LD) and <strong>fixing-accessibility</strong>.</dd>
+    <dt>Note</dt><dd>Check share cards on a real URL, not localhost.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Launch visuals</h3>
+  <p class="say">"Store screenshots in a phone frame." · "A photo of it on a laptop." · "A launch video."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>device-frames</strong> (flat mockup) · <strong>photographing-software</strong> (photo-real still) · <strong>filming-software</strong> (MP4).</dd>
+    <dt>Cost</dt><dd>Photo and film are slow. They need headless Chrome, three.js and ffmpeg, and ask before adding dependencies. The film asks you to OK a shot list first.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Showing what you built</h3>
+  <p class="say">"What did I build this week?"</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>session-reels</strong>: your past Claude sessions as a local, swipeable feed.</dd>
+    <dt>Note</dt><dd>MP4 export needs Chrome. On this Mac, set <code>CHROME_PATH</code> to Brave. You approve each export. Nothing is uploaded, but nothing is redacted either.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Reporting progress</h3>
+  <p class="say">"Write this week's update."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>progress-update</strong>: a story you can say out loud, with every claim linked to a PR, run or file.</dd>
+  </dl>
+</div>
+
+<div class="moment">
+  <h3>Engineering</h3>
+  <p class="say">"It crashes when…" · "Review this diff." · "Push it."</p>
+  <dl>
+    <dt>Runs</dt><dd><strong>systematic-debugging</strong> · <strong>code-review</strong> · <strong>pr-shepherd</strong>, which watches the PR until it merges (a hook enforces it).</dd>
+  </dl>
+</div>
+
+<h2>Chains</h2>
+<p class="chain"><b>create-design-md</b> → <b>improve-ui</b> → "implement design-plans/…" → UI checks</p>
+<p class="chain"><b>extract-taste</b> → "use the taste in taste/&lt;slug&gt; to build …"</p>
+<p class="chain"><b>create-canvas</b> → pick a winner → <b>baseline-ui</b></p>
+<p class="chain"><b>device-frames</b> → <b>photographing-software</b> → <b>filming-software</b></p>
+
+<h2>Look-alikes</h2>
+<table>
+  <tr><td>baseline-ui · improve-ui</td><td>Fix it now · tell me what's wrong (read-only, plans)</td></tr>
+  <tr><td>create-canvas · component-canvas</td><td>Try new versions · see the ones you already have</td></tr>
+  <tr><td>create-design-md · extract-taste</td><td>Document your system · capture someone else's style</td></tr>
+  <tr><td>fixing-motion-performance · web-animation-design</td><td>It stutters · how should it move</td></tr>
+  <tr><td>device-frames · photographing · filming</td><td>Flat mockup · photo-real still · video</td></tr>
+  <tr><td>ui-skills-root</td><td>Off by rule. It fetches remote skills, and your rules already route</td></tr>
+</table>
+
+<h2>Habits</h2>
+<ul>
+  <li><strong>Say the outcome, not the tool.</strong> "Make it calmer", not "run baseline-ui".</li>
+  <li><strong>Ask before you polish.</strong> When unsure, "what's wrong with this?" beats "make it better".</li>
+  <li><strong>DESIGN.md once per project.</strong> Then every review measures against your own rules.</li>
+  <li><strong>One reference, one taste.</strong> Save looks you like as taste canvases instead of describing them every time.</li>
+  <li><strong>Say yes to "Worth running".</strong> That one line is how a skill becomes a habit.</li>
+  <li><strong>Friday:</strong> "what did I build this week?", then "write this week's update".</li>
+</ul>
+
+<h2>Practice track</h2>
+<ul class="check">
+  <li><strong>knock-knock:</strong> "Document our design system", then "what's wrong with the door screen?", then implement one plan and watch the checks run.</li>
+  <li><strong>knock-knock:</strong> drop an Inspora reference ("make it feel like this"), then "try three versions of the door state".</li>
+  <li><strong>BYTE:</strong> "is the popup accessible?", then "store screenshots in a browser frame" from design/screenshots.</li>
+  <li><strong>Friday:</strong> "what did I build this week?"</li>
+</ul>
+
+<footer>Added a skill? Add a row to the CLAUDE.md table, docs/skills.md and this page. Rules live in ~/dotfiles/claude/.claude/CLAUDE.md.</footer>
+</main>
+</body>
+</html>

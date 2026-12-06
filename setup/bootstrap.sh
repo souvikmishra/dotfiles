@@ -30,11 +30,11 @@ clone https://github.com/zdharma-continuum/fast-syntax-highlighting "$ZSH_CUSTOM
 step "Stow packages"
 # Create the real parent folders first. Otherwise stow would make ~/.config or ~/.claude
 # itself a symlink into this repo, and every app would write its files into git.
-mkdir -p "$HOME/.config" "$HOME/.claude/skills"
+mkdir -p "$HOME/.config" "$HOME/.claude/skills" "$HOME/.claude/hooks"
 cd "$DOT"
 for pkg in */; do
   pkg="${pkg%/}"
-  [ "$pkg" = setup ] && continue
+  case "$pkg" in setup|docs) continue ;; esac  # not stow packages
   if stow -n "$pkg" 2>/dev/null; then
     stow -v "$pkg"
   else
@@ -64,5 +64,8 @@ if command -v claude >/dev/null 2>&1; then
 else
   echo "  claude not found. Install Claude Code, then run this script again."
 fi
+
+step "Claude Code hooks (from the claude package)"
+python3 "$SETUP/claude-hooks.py"
 
 step "Done. Check for drift with: bash $SETUP/doctor.sh"
