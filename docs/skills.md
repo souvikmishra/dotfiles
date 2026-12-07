@@ -4,7 +4,7 @@ You don't need to remember skill names. Say what you want. Three things pick the
 
 1. **Each skill's description.** Claude matches it against your words.
 2. **Routing rules** in `claude/.claude/CLAUDE.md` ("Pick skills by situation"). They map situations to skills.
-3. **The UI check hook** (`claude/.claude/hooks/ui-check-gate.py`). If UI files changed and no check ran, Claude has to run one or say why not before it finishes.
+3. **The UI check hook** (`claude/.claude/hooks/ui-check-gate.py`). If product UI files changed this turn (by Claude or its subagents) and no check ran, Claude has to run one or say why not before it finishes. Files outside the project, and folders like `docs/`, `design/` and `outputs/`, don't count. Claude Code shows this as "Stop hook blocking error": it's a reminder, not a failure.
 
 You'll see `Using <skill> because …` when one runs, and `Worth running: <skill>` when one was skipped. Saying "yes" to that line is the habit.
 

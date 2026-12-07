@@ -65,7 +65,7 @@
 <ol>
   <li><strong>Descriptions.</strong> Every skill has one. Claude matches your words against them on its own.</li>
   <li><strong>Your routing rules.</strong> A table in your global CLAUDE.md maps situations to skills. It covers the vague and overlapping ones, like "clean up this UI".</li>
-  <li><strong>The check before "done".</strong> A hook looks at each turn. If UI files changed and no check ran, Claude must run one or say in one line why none applies.</li>
+  <li><strong>The check before "done".</strong> A hook looks at each turn, including work done by subagents. If product UI files changed and no check ran, Claude must run one or say in one line why none applies. Files outside the project (like /tmp) and folders like docs/, design/ and outputs/ don't count. Claude Code labels this <code>Stop hook blocking error</code>: it's a reminder, not a failure.</li>
 </ol>
 <p>What you'll see: <code>Using improve-ui because you asked what's wrong with this screen.</code> And when something was skipped: <code>Worth running: fixing-metadata (you added a page).</code> Saying "yes" to that line is the whole habit.</p>
 
