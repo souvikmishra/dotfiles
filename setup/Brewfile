@@ -109,6 +109,8 @@ cask "copilot-cli"
 cask "font-caskaydia-cove-nerd-font"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Utility to hide menu bar items (consolelabs/hidden, works on macOS 27)
+cask "hiddenbar"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
 # Control your tools with a few keystrokes
