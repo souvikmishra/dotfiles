@@ -15,6 +15,10 @@ if ! command -v brew >/dev/null 2>&1; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
+# The hiddenbar cask will not replace a Hidden Bar.app it did not install (e.g. the App Store copy).
+if [ -d "/Applications/Hidden Bar.app" ] && ! brew list --cask hiddenbar >/dev/null 2>&1; then
+  echo "  ! /Applications/Hidden Bar.app is not from Homebrew. Quit and trash it, then run again to get the hiddenbar cask."
+fi
 brew bundle --no-upgrade --file="$SETUP/Brewfile" || echo "  some brew installs failed; run 'brew bundle check --file=$SETUP/Brewfile --verbose'"
 
 step "oh-my-zsh + custom plugins"
