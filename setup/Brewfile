@@ -110,6 +110,7 @@ cask "font-caskaydia-cove-nerd-font"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Utility to hide menu bar items (consolelabs/hidden, works on macOS 27)
+# If the App Store copy is in /Applications, quit and trash it first: the cask will not overwrite it
 cask "hiddenbar"
 # Reverse proxy, secure introspectable tunnels to localhost
 cask "ngrok"
