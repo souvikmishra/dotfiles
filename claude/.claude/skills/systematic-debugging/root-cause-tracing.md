@@ -86,7 +86,7 @@ async function gitInit(directory: string) {
 
 **Run and capture:**
 ```bash
-npm test 2>&1 | grep 'DEBUG git init'
+npm test 2>&1 | grep -A 20 'DEBUG git init'  # -A keeps the stack lines that follow
 ```
 
 **Analyze stack traces:**

@@ -18,32 +18,42 @@ echo "🔍 Searching for test that creates: $POLLUTION_CHECK"
 echo "Test pattern: $TEST_PATTERN"
 echo ""
 
-# Get list of test files (find . emits ./-prefixed paths, so accept the
-# pattern written with or without a leading ./)
-TEST_PATTERN="${TEST_PATTERN#./}"
-# find -path can't match '**/' against zero directory levels, so a pattern
-# like src/**/*.test.ts would skip src/top.test.ts; also try the pattern
-# with '**/' collapsed to cover files directly under the base directory.
-TEST_FILES=$(find . \( -path "./$TEST_PATTERN" -o -path "./${TEST_PATTERN//\*\*\//}" \) | sort -u)
-if [ -z "$TEST_FILES" ]; then
-  TOTAL=0
-else
-  TOTAL=$(printf '%s\n' "$TEST_FILES" | wc -l | tr -d ' ')
+# A target that already exists would make every test look like the polluter
+# (or hide the real one). Stop instead of deleting it.
+if [ -e "$POLLUTION_CHECK" ]; then
+  echo "⚠️  $POLLUTION_CHECK already exists. Move it aside and run again."
+  exit 2
 fi
+
+# Get list of test files. find -path can't match '**/' against zero directories,
+# so turn the glob into a regex: each '**/' matches zero or more directories,
+# '*' and '?' stay within one path segment. A leading ./ is optional.
+TEST_PATTERN="${TEST_PATTERN#./}"
+TEST_REGEX="^$(printf '%s' "$TEST_PATTERN" | sed \
+  -e 's/[.+(){}|^$\\]/\\&/g' \
+  -e 's#\*\*/#@GLOBSTAR_DIR@#g' -e 's#\*\*#@GLOBSTAR@#g' \
+  -e 's#\*#[^/]*#g' -e 's#?#[^/]#g' \
+  -e 's#@GLOBSTAR_DIR@#(.*/)?#g' -e 's#@GLOBSTAR@#.*#g')\$"
+
+# NUL-delimited so paths with spaces or glob characters stay whole.
+TEST_FILES=()
+while IFS= read -r -d '' f; do
+  f="${f#./}"
+  if [[ "$f" =~ $TEST_REGEX ]]; then TEST_FILES+=("$f"); fi
+done < <(find . \( -name node_modules -o -name .git \) -prune -o -type f -print0)
+TOTAL=${#TEST_FILES[@]}
 
 echo "Found $TOTAL test files"
 echo ""
 
-COUNT=0
-for TEST_FILE in $TEST_FILES; do
-  COUNT=$((COUNT + 1))
+if [ "$TOTAL" -eq 0 ]; then
+  echo "⚠️  No files match $TEST_PATTERN, so nothing was tested."
+  exit 2
+fi
 
-  # Skip if pollution already exists
-  if [ -e "$POLLUTION_CHECK" ]; then
-    echo "⚠️  Pollution already exists before test $COUNT/$TOTAL"
-    echo "   Skipping: $TEST_FILE"
-    continue
-  fi
+COUNT=0
+for TEST_FILE in "${TEST_FILES[@]}"; do
+  COUNT=$((COUNT + 1))
 
   echo "[$COUNT/$TOTAL] Testing: $TEST_FILE"
 
@@ -61,8 +71,8 @@ for TEST_FILE in $TEST_FILES; do
     ls -la "$POLLUTION_CHECK"
     echo ""
     echo "To investigate:"
-    echo "  npm test $TEST_FILE    # Run just this test"
-    echo "  cat $TEST_FILE         # Review test code"
+    echo "  npm test \"$TEST_FILE\"    # Run just this test"
+    echo "  cat \"$TEST_FILE\"         # Review test code"
     exit 1
   fi
 done
