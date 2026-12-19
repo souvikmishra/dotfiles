@@ -2,7 +2,8 @@
 # One source per line: <github owner/repo> [skill names...]. "*" = every skill in the repo.
 # bootstrap.sh runs: npx skills add <source> -g -a claude-code -y [-s <names>]
 # Your own skills are NOT listed here: they live in the `claude` stow package.
-ibelick/skills *
+ibelick/skills baseline-ui component-canvas create-canvas create-design-md device-frames extract-taste filming-software fixing-accessibility fixing-metadata fixing-motion-performance improve-ui photographing-software session-reels
 wheresryan22/anatomy
 ronykax/skills draw-icons
-vercel-labs/open-agents web-animation-design
+remotion-dev/skills remotion-best-practices
+Leonxlnx/cinetic cinetic-studio

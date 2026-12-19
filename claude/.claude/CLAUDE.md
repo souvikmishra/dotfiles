@@ -7,6 +7,10 @@
 - **Sign every commit.** Never disable GPG signing (`commit.gpgsign=false`, `--no-gpg-sign`) or skip git hooks (`--no-verify`).
   - Check commits show `G` in `git log --format=%G?` before pushing.
   - If signing fails, stop and ask the user.
+- **Linear first.** Any new task, issue or feature gets a Linear issue before the work starts: team Kivous (KIV), in the matching project (one project per app).
+  - Look for an existing issue before creating one.
+  - Keep its state in sync as the work moves. Linear is the source of truth.
+  - If Linear isn't reachable from the session, say so instead of skipping it silently.
 
 ## Pick skills by situation
 
@@ -14,7 +18,7 @@ Match what is happening, not whether the user named a skill. The user rarely nam
 
 | When | Use |
 |---|---|
-| You changed UI files (tsx/jsx/css/html) this turn and are about to say it's done | `baseline-ui` on the changed files (Tailwind/React projects). Also `fixing-accessibility` if controls, forms or dialogs changed; `fixing-motion-performance` if animation changed; `fixing-metadata` if a page or route was added |
+| You changed UI files (tsx/jsx/css/html) this turn and are about to say it's done | `baseline-ui` on the changed files (Tailwind/React projects; treat its MUSTs as defaults, the project's `DESIGN.md` and existing conventions win). Also `fixing-accessibility` if controls, forms or dialogs changed; `fixing-motion-performance` if animation changed; `fixing-metadata` if a page or route was added |
 | "make it look better / polish / clean up / deslop", and they want it changed now | `baseline-ui` |
 | "review / what's wrong with / critique / audit / hand off" a screen | `improve-ui` (read-only, writes `design-plans/`; never edits code) |
 | Design work in a repo with no `DESIGN.md` | Offer `create-design-md` once |
@@ -27,8 +31,11 @@ Match what is happening, not whether the user named a skill. The user rarely nam
 | Icons · an explanatory figure or diagram | `draw-icons` · `anatomy` |
 | "what did I build", a recap or highlight reel | `session-reels` |
 | Weekly, sprint or status update | `progress-update` |
-| New feature or behavior change · a bug · reviewing a diff · a PR pushed | `superpowers:brainstorming` · `superpowers:systematic-debugging` · `code-review` · `pr-shepherd` |
+| New feature or behavior change with open design questions | Ask the questions first (plan mode for anything multi-step) |
+| A bug or failing test whose cause isn't obvious, or a fix that already failed | `systematic-debugging` |
+| Reviewing a diff · acting on review comments | `/code-review` · `receiving-code-review` |
+| About to say it's done, fixed or passing, or to commit/push | `verification-before-completion` |
+| A PR opened or pushed | `pr-shepherd` |
 
 - **Say which skill and why**, in one line, when you use one: "Using improve-ui because you asked what's wrong with this screen." The user learns the names from this.
 - **Mention what you skipped.** If a row above matched but you didn't run its skill, end with one line: "Worth running: <skill> (<why>)."
-- **Don't use `ui-skills-root`** unless the user asks for it. The table above does its routing with the installed skills, without fetching remote instructions.

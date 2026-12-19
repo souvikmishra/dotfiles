@@ -29,7 +29,11 @@ The full guide, with what each skill writes and never touches, is in [skills-pla
 | "icons for the sidebar" · "a diagram of how sync works" | draw-icons · anatomy | SVGs · an isometric figure |
 | "what did I build this week?" | session-reels | a local reel feed. MP4 export needs `CHROME_PATH` set to Brave |
 | "write this week's update" | progress-update | an evidence-linked update |
-| new feature · bug · "review this diff" · a PR push | brainstorming · systematic-debugging · code-review · pr-shepherd | |
+| new feature with open questions | plan mode, questions first | a plan to approve |
+| a bug whose cause isn't obvious | systematic-debugging | root cause before a fix |
+| "review this diff" · review comments to act on | /code-review · receiving-code-review | findings · fixes or reasoned pushback |
+| about to say "done" | verification-before-completion | the check that proves it |
+| a PR push | pr-shepherd | watched until it merges |
 
 ## Chains
 
@@ -44,7 +48,7 @@ The full guide, with what each skill writes and never touches, is in [skills-pla
 - **create-canvas vs component-canvas:** try new versions vs see the existing ones.
 - **create-design-md vs extract-taste:** document *my* design system vs capture *someone else's* style.
 - **device-frames vs photographing-software vs filming-software:** flat mockup vs photo-real still vs video.
-- **ui-skills-root:** off by rule. It fetches remote skills, and the table above already routes.
+- **Removed on 2026-12-19:** the superpowers and code-review plugins (built-in plan mode, `/code-review`, worktrees and subagents cover them; three of its skills live on here as lighter forks), ui-skills-root, product-launch-video and the standalone remotion-* sub-skills (remotion-best-practices bundles them).
 
 ## Habits
 
