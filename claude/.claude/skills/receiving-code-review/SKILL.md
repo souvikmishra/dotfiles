@@ -29,7 +29,8 @@ it by fixing it or giving the reason you won't. If your pushback was wrong, say 
 
 ## Where to reply
 Reply to an inline GitHub comment in its own thread
-(`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies`), not as a top-level PR comment.
-Inside `pr-shepherd`, its fixer brief and `reply.sh` handle replies and resolving.
+(`gh api repos/{owner}/{repo}/pulls/{pr}/comments/{id}/replies -f body="<reply>"`), not as a
+top-level PR comment. If `pr-shepherd` is running or watching the PR, reply with its `reply.sh`
+instead: the watcher only recognizes replies that carry its marker, and treats others as unanswered.
 
 Adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT, see `LICENSE`).

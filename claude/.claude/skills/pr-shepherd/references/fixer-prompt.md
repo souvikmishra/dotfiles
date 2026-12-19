@@ -34,7 +34,7 @@ asks for that, list it under `needs_user`.
    checks). If this PR's diff caused it, fix it. If it's clearly infrastructure/flaky (network, runner,
    unrelated test), `gh run rerun <run_id> -R {repo} --failed` once and report it under `rerun`.
 3. `review`: for each item, first decide whether the comment is correct, by reading the code it points at.
-   Use superpowers:receiving-code-review if available.
+   Use the receiving-code-review skill if available.
    - **Valid** → fix it.
    - **Wrong, already handled, or out of scope** → don't change code; explain why in the reply.
    - **Purely informational** (bot summaries, walkthroughs, "LGTM", review-started notices, a reviewer's
