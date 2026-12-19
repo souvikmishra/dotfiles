@@ -247,7 +247,7 @@ Whenever you add an animation, also add a media query to disable it:
 ### Framer Motion Implementation
 
 ```jsx
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 function Component() {
   const shouldReduceMotion = useReducedMotion();

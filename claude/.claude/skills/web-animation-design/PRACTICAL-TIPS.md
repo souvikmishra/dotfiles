@@ -96,7 +96,9 @@ First tooltip: delay + animation. Subsequent tooltips (while one is open): insta
 }
 ```
 
-Radix UI and Base UI support this pattern with `data-instant` attribute.
+Base UI supports this pattern as shown (`data-starting-style`, `data-ending-style`, `data-instant`).
+Radix Tooltip has no starting or ending attributes: it sets `data-state` to `delayed-open`,
+`instant-open` or `closed`. Skip the animation with `.tooltip[data-state="instant-open"]`.
 
 ### Make Animations Origin-Aware
 
@@ -213,20 +215,20 @@ Small buttons are hard to tap. Use a pseudo-element to create larger hit areas w
 ```css
 @utility touch-hitbox {
   position: relative;
-}
 
-@utility touch-hitbox::before {
-  content: "";
-  position: absolute;
-  display: block;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  min-height: 44px;
-  min-width: 44px;
-  z-index: 9999;
+  &::before {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+    min-width: 44px;
+    z-index: 9999;
+  }
 }
 ```
 
