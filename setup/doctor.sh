@@ -41,11 +41,13 @@ echo "Global skills (~/.claude/skills)"
 python3 - "$SETUP/skills.txt" "$HOME/.agents/.skill-lock.json" "$LOCAL_SKILLS" "$DOT" <<'PY'
 import json, os, re, sys
 manifest, lockfile, localfile, dot = sys.argv[1:5]
-sources = set()
+# source -> the skill names chosen from it, or None for every skill ("*" or no names)
+sources = {}
 for line in open(manifest):
     line = re.sub(r"#.*", "", line).strip()
     if line:
-        sources.add(line.split()[0].lower())
+        src, *names = line.split()
+        sources[src.lower()] = None if not names or "*" in names else set(names)
 lock = {}
 if os.path.exists(lockfile):
     lock = json.load(open(lockfile)).get("skills", {})
@@ -63,19 +65,32 @@ for name in sorted(os.listdir(root)):
         where = "stowed from dotfiles"
     elif os.path.islink(p) and name in managed_elsewhere:
         where = "managed by another app"
-    elif lock.get(name, {}).get("source", "").lower() in sources:
+    elif (src := lock.get(name, {}).get("source", "").lower()) in sources and (
+        sources[src] is None or name in sources[src]
+    ):
         where = "from " + lock[name]["source"]
     elif name in local:
         where = "local only (local-skills.txt)"
+    elif src in sources:
+        print(f"  DRIFT {name}: installed from {src}, but skills.txt doesn't list it for that source")
+        drift = True
+        continue
     else:
         print(f"  DRIFT {name}: not in skills.txt, not stowed, not in {localfile}")
         drift = True
         continue
     print(f"  ok    {name} ({where})")
+def installed(name, src):
+    return lock.get(name, {}).get("source", "").lower() == src and os.path.isdir(os.path.join(root, name))
 installed_sources = {v.get("source", "").lower() for v in lock.values()}
-for s in sorted(sources - installed_sources):
-    print(f"  DRIFT {s} is in skills.txt but not installed (run bootstrap.sh)")
-    drift = True
+for s, names in sorted(sources.items()):
+    if names is None:
+        missing = [] if s in installed_sources else [s]
+    else:
+        missing = [f"{s} {n}" for n in sorted(names) if not installed(n, s)]
+    for m in missing:
+        print(f"  DRIFT {m} is in skills.txt but not installed (run bootstrap.sh)")
+        drift = True
 sys.exit(1 if drift else 0)
 PY
 [ $? -eq 0 ] || drift=1
