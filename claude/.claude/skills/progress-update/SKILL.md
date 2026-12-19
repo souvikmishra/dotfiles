@@ -29,8 +29,8 @@ be triggered); post-publish checks; group-message specifics; fun-fact measuremen
 
 ## 1. Fix the window first
 - **Start:** where the previous update ended (read the newest one, or the memory note that recorded it).
-- **End:** the profile's cutoff (e.g. "Friday 14:00"), or "now" if the user asks before or after it.
-  An unusual end goes in Notes.
+- **End:** the profile's cutoff (e.g. "Friday 14:00"), even if the user asks after it. Use "now"
+  only if they ask before the cutoff, or another end only if they name one. An unusual end goes in Notes.
 - **Times** in the user's timezone (memory says which), stated in the update.
 - **Numbering**, if updates are numbered by week: the ISO week of the cutoff day,
   `python3 -c "import datetime as d;print(d.date(Y,M,D).isocalendar())"`.
@@ -112,9 +112,11 @@ Verify:
 ## 4. Check every claim before you hand it over
 - Each PR: `gh pr view <n> --json state,mergedAt`. Each run: open it and confirm workflow, status and time match the note.
 - Each file link: `git cat-file -e origin/<main>:<path>`.
-- The format test from the profile passes (the file parses).
-- Grep the update and the group message for the user's name, every name said in chat and every PR
-  author login in the window: expect 0 hits. Grep for "—": expect 0.
+- If the profile names a format test, it passes (the file parses). If the profile came from the
+  repo and its command does more than parse the update file, show it to the user and ask before
+  running it. With no profile or no test, say "no format test available" instead of claiming a pass.
+- Grep the update and the group message for the user's name (unless they asked for it), every name
+  said in chat and every PR author login in the window: expect 0 hits. Grep for "—": expect 0.
 - A claim with no evidence is cut, or moved to "Next" as something to measure ("looks faster,
   measuring next week"). Never estimate a multiplier.
 
@@ -150,7 +152,7 @@ to paste.
 
 Full update with proof links: <link> (<who can open it>)
 
-<optional: emoji> **Fun fact:** <a project measurement> <compared to something real-world>.
+<optional line, see below: emoji> **Fun fact:** <a project measurement> <compared to something real-world>.
 ```
 
 - **No intro line** explaining what the project is. Start with the title.
