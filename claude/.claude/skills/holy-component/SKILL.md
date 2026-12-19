@@ -5,7 +5,7 @@ description: Use when the user asks for a "holy component" (also heard as hero/w
 
 # Holy Component
 
-One shape, never cut, morphs through 8–12 UI states. A cursor drives every change with real clicks
+One shape, never cut, morphs through about 8–12 UI states. A cursor drives every change with real clicks
 and drags, something happens on every beat of a ~120 BPM song, and the video loops seamlessly.
 Everything is code: one HTML file whose every pixel is a pure function of time, rendered to MP4 with
 Playwright + ffmpeg. No After Effects.
@@ -40,7 +40,7 @@ reference flow is a demo, not a default for every product.
   music" / "Silent". If they give nothing usable, say Mixkit's free-license music library is a good source.
 - **Format:** 1440×1440 square, 7 bars (reference) / 8 bars / 1080×1350 portrait / 1920×1080.
 
-If the user picks their own flow and lists fewer than 8 or more than 12 states, say so and ask them to adjust.
+If the user picks their own flow and lists fewer than 8 or more than 12 states, point out the pacing trade-off and let them decide.
 Defaults for anything left unanswered: black & white, 1440×1440, 7 bars (8 if the flow needs it),
 UI sounds at 120 BPM until a song arrives. If they want music but have no file yet, plan at 120 BPM
 and re-time the plan once the song is analyzed. Any names, amounts or account numbers in the
@@ -68,7 +68,7 @@ Time is in seconds from loop start: `((bar-1)*4 + (beat-1)) * 60/BPM`.
 | 1.2 | 0.50 | click | press 0.97 | label blurs out | click |
 | … | | | | | |
 
-Under the table, list: the distinct states (must be 8–12), each drag's start/end beat, and confirm
+Under the table, list: the distinct states (aim for 8–12: fewer feels thin, more feels rushed at ~120 BPM), each drag's start/end beat, and confirm
 the last beat returns to the beat-1.1 shape **and cursor position**. Ask "Approve, or what should
 change?" and iterate until they approve. Do not start building until they do.
 
@@ -114,11 +114,12 @@ timeline with the approved plan. The contract:
 
 ### Direction
 
-Dribbble-level UI motion. Light warm-gray canvas (`#ECEAE6`), black-and-white components (plus the
+Defaults, for when the brief and the product's own brand say nothing; a product's typeface,
+palette or motion character wins. Dribbble-level UI motion. Light warm-gray canvas (`#ECEAE6`), black-and-white components (plus the
 one accent if chosen), Geist only, weights 400/500/600. UI springs ζ 0.8–0.9 (≤ 1.5% overshoot),
 f 2–3.5 Hz. The camera and cursor use ζ = 1.
 
-**Banned:** bouncy easing (ζ < 0.75), particle bursts, glows, gradients on UI chrome, mismatched icon
+**Avoid** unless the brief asks for it: bouncy easing (ζ < 0.75), particle bursts, glows, gradients on UI chrome, mismatched icon
 strokes, dead time, stock "template" looks (centered hero text, emoji, drop-shadow soup). A single
 soft shadow under the shape is fine.
 
