@@ -11,6 +11,11 @@
   - Look for an existing issue before creating one.
   - Keep its state in sync as the work moves. Linear is the source of truth.
   - If Linear isn't reachable from the session, say so instead of skipping it silently.
+- **Only kill what you started.** Other sessions, the browser and Orca share this machine, so a loose match kills them too.
+  - Save the PID when you start a server (`cmd & PID=$!`) and stop it with `kill "$PID"`.
+  - PID lost? Kill only the listener on your exact port: `lsof -nP -tiTCP:<port> -sTCP:LISTEN | xargs kill`. Without `-sTCP:LISTEN`, `lsof` also returns browsers connected to that port. Check it's your server first.
+  - Never use `killall` or a broad `pkill -f` (`next-server`, `node`, `chrome`, a username or a path).
+  - On macOS, `pkill` and `pgrep` options go before the pattern. In `pkill -f "x" -u $USER`, `-u` and the username become extra patterns and match almost everything. Preview any pattern with `pgrep -fl` first.
 
 ## Pick skills by situation
 
