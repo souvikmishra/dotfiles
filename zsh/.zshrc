@@ -125,5 +125,8 @@ export PATH="$HOME/.opencode/bin:$PATH"
 # ~/.local/bin (pipx, claude, etc.)
 export PATH="$HOME/.local/bin:$PATH"
 
+# Blood CLI shims (bdu, bjq with automatic upstream fallback)
+export PATH="$HOME/.blood/shims:$PATH"
+
 # Java 21 for Firebase emulators (knock-knock)
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"

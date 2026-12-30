@@ -16,6 +16,15 @@
   - PID lost, or the port still in use? List the listeners on your exact port with `lsof -nP -iTCP:<port> -sTCP:LISTEN`, check each one with `ps -o lstart=,command= -p <pid>`, then `kill` only the PIDs you confirmed are yours. Never pipe `lsof` into `kill`: without `-sTCP:LISTEN` it also returns browsers connected to that port.
   - Never use `killall` or a broad `pkill -f` (`next-server`, `node`, `chrome`, a username or a path).
   - On macOS, `pkill` and `pgrep` options go before the pattern. In `pkill -f "x" -u $USER`, `-u` and the username become extra patterns and match almost everything. Preview any pattern with `pgrep -fl` first.
+- **Route agent browsing through containerized Blood Browser.** For web scraping, web research, page extraction, PDFs, screenshots of external/untrusted pages, or lightweight headless browser checks, use the `blood-browser` MCP server or `blood-browse` CLI (backed by the hardened persistent Docker container at `127.0.0.1:9223` / `9222`) and follow the `blood-browser` skill. Keep agent browsing strictly separate from the user's personal Brave browser and host files. Never stop the shared Docker container when done, and always use unique `--session` IDs or `browser.newContext()` so concurrent agents (Claude, Grok, Antigravity) never clash. Only use local Playwright Chromium for Remotion/video/filming, WebGL/3D, or cross-browser E2E suites.
+- **Source every number and re-check stale facts.** Every number in chat, docs, or updates must cite a verifiable source (repo file/line, command, or "from the web" + URL); estimates must show inputs and arithmetic, never general-knowledge numbers. Before relaying a status claim from memory or a handoff that could have changed, re-check it with one quick read-only command, or label it unverified.
+- **Give user-facing times in IST.** State times, deadlines, ETAs, and schedules in IST (UTC+5:30). Keep UTC in logs/commands and add UTC in brackets only when helpful to match raw output.
+- **Doc design, voice, and privacy.** Unless asked otherwise, write docs, updates, and handoffs in a monochrome minimal style (single narrow column, no cards/2x2 grids/colored pills, tabular numbers) with short, plain-language one-liners that lead with measured impact. Never use em dashes anywhere. For shared handoffs or reports, refer to teams/roles rather than personal names unless asked.
+- **Safe cleanup and destructive commands.**
+  - Run any destructive command (delete, push, `rm`, prod write) once with full output captured; verify afterwards with a read-only command instead of re-running.
+  - Before removing a worktree or folder, check `ps`/`lsof` for active processes or watchers running from it, not just files inside it.
+  - Never edit or commit inside a worktree while a background agent or test suite is running against it.
+  - After a PR merges, run safety checks and ask whether to delete the remote branch and clean up workspace state; do not delete unprompted.
 
 ## Pick skills by situation
 
@@ -41,6 +50,7 @@ Match what is happening, not whether the user named a skill. The user rarely nam
 | Reviewing a diff · acting on review comments | `/code-review` · `receiving-code-review` |
 | About to say it's done, fixed or passing, or to commit/push | `verification-before-completion` |
 | A PR opened or pushed | `pr-shepherd` |
+| Web scraping, web research, page extraction, PDFs, or headless browser checks on external/untrusted URLs | `blood-browser` (runs inside persistent hardened Docker container, isolated from personal Brave) |
 
 - **Say which skill and why**, in one line, when you use one: "Using improve-ui because you asked what's wrong with this screen." The user learns the names from this.
 - **Mention what you skipped.** If a row above matched but you didn't run its skill, end with one line: "Worth running: <skill> (<why>)."
