@@ -47,6 +47,7 @@ Match what is happening, not whether the user named a skill. The user rarely nam
 | "what did I build", a recap or highlight reel | `session-reels` |
 | Weekly, sprint or status update | `progress-update` |
 | New feature or behavior change with open design questions | Ask the questions first (plan mode for anything multi-step) |
+| A big or risky coding task: several PRs, a large refactor, a hard performance problem | Suggest `/pstack:poteto-mode` in one line and let me type it. Never start it yourself |
 | A bug or failing test whose cause isn't obvious, or a fix that already failed | `systematic-debugging` |
 | Reviewing a diff · acting on review comments | `/code-review` · `receiving-code-review` |
 | About to say it's done, fixed or passing, or to commit/push | `verification-before-completion` |

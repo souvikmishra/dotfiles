@@ -30,6 +30,7 @@ The full guide, with what each skill writes and never touches, is in [skills-pla
 | "what did I build this week?" | session-reels | a local reel feed. MP4 export needs `CHROME_PATH` set to Brave |
 | "write this week's update" | progress-update | an evidence-linked update |
 | new feature with open questions | plan mode, questions first | a plan to approve |
+| `/pstack:poteto-mode` plus a goal and a pass/fail check (you type it; Claude only suggests it for big or risky coding tasks) | pstack | code and PRs. That run may merge the PRs it opened and remove the worktrees it created |
 | a bug whose cause isn't obvious | systematic-debugging | root cause before a fix |
 | "review this diff" · review comments to act on | /code-review · receiving-code-review | findings · fixes or reasoned pushback |
 | about to say "done" | verification-before-completion | the check that proves it |
