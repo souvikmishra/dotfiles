@@ -42,7 +42,8 @@ Match what is happening, not whether the user named a skill. The user rarely nam
 | "show all my components / variants", a component inventory | `component-canvas` |
 | Designing motion, easing, transitions | `web-animation-design` |
 | Motion that stutters or janks | `fixing-motion-performance` |
-| Store or launch visuals: framed screenshot · photo-real still · video | `device-frames` · `photographing-software` · `filming-software` |
+| Store or launch visuals: framed screenshot · photo-real still · video of the real UI on a screen | `device-frames` · `photographing-software` · `filming-software` |
+| Designed motion graphics: brand promo, kinetic type, logo sting, social ad | `motionmaxxing` |
 | Icons · an explanatory figure or diagram | `draw-icons` · `anatomy` |
 | "what did I build", a recap or highlight reel | `session-reels` |
 | Weekly, sprint or status update | `progress-update` |
