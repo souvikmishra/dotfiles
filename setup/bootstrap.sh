@@ -56,6 +56,9 @@ manifest "$SETUP/skills.txt" | while read -r src names; do
   npx -y skills add "$src" "${args[@]}" -q </dev/null || echo "  ! failed: $src"
 done
 
+step "Local fixes to third-party skills"
+python3 "$SETUP/skill-patches.py" || true
+
 step "Claude Code plugins (setup/claude-plugins.txt)"
 if command -v claude >/dev/null 2>&1; then
   manifest "$SETUP/claude-plugins.txt" | while read -r a b; do
