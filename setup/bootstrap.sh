@@ -57,6 +57,7 @@ manifest "$SETUP/skills.txt" | while read -r src names; do
 done
 
 step "Local fixes to third-party skills"
+bash "$SETUP/ffmpeg-static.sh" || true
 python3 "$SETUP/skill-patches.py" || true
 
 step "Claude Code plugins (setup/claude-plugins.txt)"
