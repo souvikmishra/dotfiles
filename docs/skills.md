@@ -25,7 +25,8 @@ The full guide, with what each skill writes and never touches, is in [skills-pla
 | "how should this open and close?" | web-animation-design | advice and code |
 | "store screenshots in a phone frame" | device-frames | PNG, video or React mockup |
 | "a photo of it on a laptop" | photographing-software | 3000×2000 still (slow) |
-| "a launch video" | filming-software | 1080p MP4 (slowest, asks you to OK the shot list) |
+| "a launch video" showing the real app on a screen | filming-software | 1080p MP4 (slowest, asks you to OK the shot list) |
+| "a promo", "kinetic type", "a logo sting", "a social ad" | motionmaxxing | 1080p MP4 plus the editable HTML and a NOTE.md with its check results |
 | "icons for the sidebar" · "a diagram of how sync works" | draw-icons · anatomy | SVGs · an isometric figure |
 | "what did I build this week?" | session-reels | a local reel feed. MP4 export needs `CHROME_PATH` set to Brave |
 | "write this week's update" | progress-update | an evidence-linked update |
@@ -49,6 +50,7 @@ The full guide, with what each skill writes and never touches, is in [skills-pla
 - **create-canvas vs component-canvas:** try new versions vs see the existing ones.
 - **create-design-md vs extract-taste:** document *my* design system vs capture *someone else's* style.
 - **device-frames vs photographing-software vs filming-software:** flat mockup vs photo-real still vs video.
+- **filming-software vs motionmaxxing:** your real UI filmed on a screen vs designed motion graphics built around one brand idea.
 - **Removed on 2026-12-19:** the superpowers and code-review plugins (built-in plan mode, `/code-review`, worktrees and subagents cover them; three of its skills live on here as lighter forks), ui-skills-root, product-launch-video and the standalone remotion-* sub-skills (remotion-best-practices bundles them).
 
 ## Habits
