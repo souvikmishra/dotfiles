@@ -130,3 +130,8 @@ export PATH="$HOME/.blood/shims:$PATH"
 
 # Java 21 for Firebase emulators (knock-knock)
 export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+
+# No Google Chrome here: point tools that look for it (motionmaxxing) at Playwright's newest Chromium
+if [[ -z "$CHROME_PATH" && ! -d "/Applications/Google Chrome.app" ]]; then
+  () { [[ -n "$1" ]] && export CHROME_PATH="$1"; } ~/Library/Caches/ms-playwright/chromium-<->/chrome-mac*/*.app/Contents/MacOS/*(N.nOn[1])
+fi
