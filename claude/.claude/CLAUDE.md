@@ -25,6 +25,7 @@
   - Before removing a worktree or folder, check `ps`/`lsof` for active processes or watchers running from it, not just files inside it.
   - Never edit or commit inside a worktree while a background agent or test suite is running against it.
   - After a PR merges, run safety checks and ask whether to delete the remote branch and clean up workspace state; do not delete unprompted.
+- **pstack wins while it is running.** When I start a pstack skill (such as `poteto-mode`) and its steps conflict with a rule in this file, follow pstack. This includes merging PRs and removing worktrees without asking first. Outside a pstack run, every rule here applies as written.
 
 ## Pick skills by situation
 
